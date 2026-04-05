@@ -1,0 +1,1181 @@
+/* ================= RESET ================= */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ================= THEME ================= */
+:root {
+  --bg-main: #0b0f19;
+  --bg-panel: #0f172a;
+
+  --card-bg: rgba(255, 255, 255, 0.05);
+
+  --neon-purple: #a855f7;
+  --neon-blue: #38bdf8;
+
+  --text-main: #e5e7eb;
+  --text-muted: #9ca3af;
+}
+
+/* ================= BODY ================= */
+body {
+  height: 100vh;
+  background: radial-gradient(circle at top left, #111827, var(--bg-main));
+  font-family: "Inter", system-ui, sans-serif;
+  color: var(--text-main);
+}
+
+/* ================= DASHBOARD ================= */
+.dashboard {
+  padding: 60px;
+}
+
+.dashboard h1 {
+  font-size: 32px;
+  color: var(--neon-purple);
+}
+
+.dashboard p {
+  color: var(--text-muted);
+  margin-bottom: 40px;
+}
+
+.resume-grid {
+  display: flex;
+  gap: 24px;
+}
+
+/* ================= CARD (BORDER GLOW ONLY) ================= */
+.resume-card {
+  width: 260px;
+  height: 160px;
+  background: var(--card-bg);
+  border-radius: 16px;
+  padding: 20px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  /* subtle default border */
+  border: 1px solid rgba(255, 255, 255, 0.08);
+
+  transition: border 0.25s ease;
+}
+
+/* ✅ NEON BORDER USING PSEUDO ELEMENT */
+.resume-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    var(--neon-purple),
+    var(--neon-blue)
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+
+/* ✅ HOVER: BORDER GLOWS ONLY */
+.resume-card:hover::before {
+  opacity: 1;
+}
+
+/* ================= CREATE CARD ================= */
+.resume-card.create {
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.resume-card.create .plus {
+  font-size: 48px;
+  color: var(--neon-purple);
+}
+
+/* ================= BUTTON ================= */
+.resume-card button {
+  background: linear-gradient(135deg, var(--neon-purple), var(--neon-blue));
+  border: none;
+  padding: 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  color: #020617;
+  font-weight: 600;
+}
+
+/* ================= MODAL ================= */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal {
+  width: 360px;
+  background: var(--bg-panel);
+  padding: 24px;
+  border-radius: 16px;
+  border: 1px solid rgba(168, 85, 247, 0.4);
+}
+
+.modal input {
+  width: 100%;
+  padding: 10px;
+  margin-top: 16px;
+  border-radius: 8px;
+  border: 1px solid #334155;
+  background: #020617;
+  color: var(--text-main);
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 24px;
+}
+
+.modal-actions .primary {
+  background: linear-gradient(135deg, var(--neon-purple), var(--neon-blue));
+  color: #020617;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* ================= BUILDER SHELL ================= */
+.builder-shell {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+
+
+.editor-panel {
+  padding: 20px;
+  border-right: 1px solid rgba(255,255,255,0.08);
+}
+
+
+
+.preview-page {
+  width: 800px;
+  min-height: 1000px;
+  background: white;
+  color: black;
+  padding: 40px;
+}
+
+/* ================= GLOBAL HEADER ================= */
+.global-header {
+  height: 60px;
+  padding: 0 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.global-nav button {
+  background: none;
+  border: none;
+  color: #9ca3af;
+  margin-right: 20px;
+  cursor: pointer;
+}
+
+.global-nav button.active {
+  color: #c084fc;
+}
+
+/* ================= BUILDER HEADER ================= */
+.builder-header {
+  height: 56px;
+  padding: 0 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.builder-title h2 {
+  font-size: 16px;
+}
+
+.builder-title span {
+  font-size: 12px;
+  color: #9ca3af;
+}
+
+.builder-actions button {
+  margin-left: 12px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+}
+
+.change-template {
+  background: rgba(168, 85, 247, 0.15);
+  color: #c084fc;
+}
+
+.export-pdf {
+  background: linear-gradient(135deg, #8b5cf6, #38bdf8);
+  color: #020617;
+}
+
+
+/* ================= EDITOR CARD ================= */
+
+.editor-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 14px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.editor-card h4 {
+  margin-bottom: 16px;
+  color: #c084fc;
+}
+
+.editor-card input {
+  background: rgba(0,0,0,0.35);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 8px;
+  padding: 10px;
+  color: #e5e7eb;
+  width: 100%;
+}
+
+.two-col {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+/* ================= ACCORDION EDITOR ================= */
+
+.editor-accordion {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 14px;
+  margin-bottom: 16px;
+  overflow: hidden;
+}
+
+/* HEADER */
+.accordion-header {
+  padding: 14px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+}
+
+.accordion-header span {
+  font-weight: 500;
+  color: #c084fc;
+}
+
+/* CHEVRON */
+.chevron {
+  transition: transform 0.25s ease;
+  font-size: 12px;
+  color: #9ca3af;
+}
+
+.chevron.open {
+  transform: rotate(180deg);
+}
+
+/* CONTENT */
+.accordion-content {
+  padding: 16px 18px 20px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+/* INPUTS */
+.accordion-content input {
+  background: rgba(0,0,0,0.35);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 8px;
+  padding: 10px;
+  color: #e5e7eb;
+  width: 100%;
+}
+
+.two-col {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+/* ================= SUMMARY TEXTAREA ================= */
+
+.accordion-content textarea {
+  width: 100%;
+  background: rgba(0,0,0,0.35);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 8px;
+  padding: 12px;
+  color: #e5e7eb;
+  resize: vertical;
+  font-family: inherit;
+  line-height: 1.6;
+}
+/* ================= NESTED EXPERIENCE CARD ================= */
+
+.nested-card {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 16px;
+}
+
+.nested-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  color: #c084fc;
+}
+
+.nested-card textarea {
+  width: 100%;
+  background: rgba(0,0,0,0.35);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 8px;
+  padding: 10px;
+  color: #e5e7eb;
+  margin-top: 10px;
+  resize: vertical;
+}
+
+/* REMOVE BUTTON */
+.danger {
+  background: none;
+  color: #f87171;
+  border: none;
+  cursor: pointer;
+  font-size: 12px;
+}
+/* ================= ADD EXPERIENCE BAR ================= */
+
+.add-bar {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 16px;
+  text-align: center;
+  border: 1px dashed rgba(168, 85, 247, 0.5);
+  border-radius: 10px;
+  color: #c084fc;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background 0.2s ease, border 0.2s ease;
+}
+
+.add-bar:hover {
+  background: rgba(168, 85, 247, 0.08);
+  border-color: #c084fc;
+}
+/* ================= SKILLS ================= */
+
+.skills-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.skill-chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(34, 211, 238, 0.15);
+  border: 1px solid rgba(34, 211, 238, 0.4);
+  color: #22d3ee;
+  font-size: 12px;
+}
+
+.skill-chip .remove {
+  cursor: pointer;
+  font-weight: bold;
+  color: #f87171;
+}
+
+.skill-input {
+  width: 100%;
+  padding: 10px;
+  background: rgba(0,0,0,0.35);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 8px;
+  color: #e5e7eb;
+}
+/* ================= SKILLS (FINAL) ================= */
+
+.skills-chip-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.skill-chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background: rgba(34, 211, 238, 0.12);
+  border: 1px solid rgba(34, 211, 238, 0.4);
+  border-radius: 999px;
+  color: #22d3ee;
+  font-size: 12px;
+}
+
+.skill-remove {
+  cursor: pointer;
+  font-weight: bold;
+  color: #94a3b8;
+}
+
+.skill-remove:hover {
+  color: #f87171;
+}
+
+.skill-input {
+  width: 100%;
+  padding: 12px;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+  color: #e5e7eb;
+  font-size: 13px;
+}
+.section-dropdown {
+  position: absolute;
+  top: 44px;
+  left: 0;
+  width: 220px;
+  background: #020617;
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 10px;
+  z-index: 10;
+}
+
+.section-dropdown button {
+  width: 100%;
+  padding: 10px 14px;
+  background: transparent;
+  color: #e5e7eb;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.section-dropdown button:hover:not(:disabled) {
+  background: rgba(168,85,247,0.15);
+}
+
+.section-dropdown button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ================= ADD SECTION BUTTON (GLASS + NEON) ================= */
+
+.add-section-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  padding: 12px 16px;
+  margin-bottom: 16px;
+
+  background: rgba(168, 85, 247, 0.15); /* neon glass */
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+
+  border-radius: 14px;
+  border: 1px solid rgba(168, 85, 247, 0.4);
+
+  color: #c084fc;
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+/* Plus icon */
+.add-section-btn .plus {
+  font-size: 18px;
+  line-height: 1;
+  color: #c084fc;
+}
+
+/* Hover effect */
+.add-section-btn:hover {
+  background: rgba(168, 85, 247, 0.25);
+  box-shadow:
+    0 0 20px rgba(168, 85, 247, 0.35),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.15);
+  transform: translateY(-1px);
+}
+
+/* Active (click) effect */
+.add-section-btn:active {
+  transform: translateY(0);
+  box-shadow:
+    0 0 10px rgba(168, 85, 247, 0.3);
+}
+/* ================= ADD SECTION DROPDOWN ANIMATION ================= */
+
+.section-dropdown {
+  opacity: 0;
+  transform: translateY(-6px) scale(0.96);
+  animation: dropdownIn 180ms ease-out forwards;
+  transform-origin: top;
+}
+
+/* Animate in */
+@keyframes dropdownIn {
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+/* ================= SECTION OPTIONS (ICON-BASED) ================= */
+
+.section-option {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 10px 14px;
+
+  background: transparent;
+  color: #e5e7eb;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+
+  transition: background 0.2s ease;
+}
+
+.section-option:hover:not(:disabled) {
+  background: rgba(168, 85, 247, 0.15);
+}
+
+.section-option:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.section-icon {
+  font-size: 16px;
+  width: 20px;
+  text-align: center;
+}
+
+/* ================= DRAG & DROP ================= */
+
+.draggable-section {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 12px;
+  align-items: flex-start;
+}
+
+.drag-handle {
+  cursor: grab;
+  padding-top: 10px;
+  font-size: 18px;
+  color: #9b87f5;
+  user-select: none;
+}
+
+.drag-handle:active {
+  cursor: grabbing;
+}
+
+.drag-content {
+  flex: 1;
+}
+
+/* ================= RESUME PAPER BASE ================= */
+
+.resume-paper {
+  background: white;
+  color: #111;
+  width: 820px;              /* realistic A4-ish width */
+  min-height: 1120px;
+  margin: 24px auto;
+  padding: 48px 56px;
+  box-shadow: 0 16px 40px rgba(0,0,0,0.25);
+  box-sizing: border-box;
+}
+
+/* ================= DEFAULT HEADER FIX ================= */
+
+.default-header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.default-header h1 {
+  font-size: 30px;
+  letter-spacing: 1px;
+  margin-bottom: 4px;
+}
+
+.default-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 8px;
+}
+
+/* CONTACT LINE */
+.default-contact-line {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+
+  font-size: 12px;
+  color: #444;
+}
+
+.default-contact-line span {
+  white-space: nowrap;
+}
+
+/* ================= ENTRY LAYOUT ================= */
+
+.entry {
+  margin-bottom: 14px;
+}
+
+.entry-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.entry-header strong {
+  font-size: 14px;
+}
+
+.entry-date {
+  font-size: 12px;
+  color: #444;
+}
+
+.entry-description {
+  margin-top: 6px;
+  font-size: 13px;
+}
+
+/* ================= SKILLS ================= */
+
+.skills-inline {
+  font-size: 13.5px;
+}
+
+.section-divider {
+  height: 1px;
+  background: #111;
+  margin: 6px 0 12px;
+}
+
+
+/* =====================================================
+   MODERN TEMPLATE (REFERENCE-ACCURATE)
+   ===================================================== */
+
+   .modern-template {
+    padding: 0;
+    font-family: "Inter", sans-serif;
+  }
+  
+  /* Main grid */
+  .modern-layout {
+    display: grid;
+    grid-template-columns: 28% 72%;
+    height: 100%;
+  }
+  
+  /* ================= SIDEBAR ================= */
+  
+  .modern-sidebar {
+    background: #8fb6db;
+    padding: 36px 28px;
+  }
+  
+  .sidebar-header h1 {
+    font-size: 22px;
+    margin-bottom: 4px;
+  }
+  
+  .sidebar-title {
+    font-size: 13px;
+    margin-bottom: 28px;
+  }
+  
+  /* Sidebar sections */
+  .sidebar-section {
+    margin-bottom: 28px;
+  }
+  
+  .sidebar-section h3 {
+    font-size: 11px;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+  }
+  
+  .sidebar-section p {
+    font-size: 12px;
+    margin-bottom: 4px;
+  }
+  
+  /* ================= RIGHT CONTENT ================= */
+  
+  .modern-content {
+    padding: 36px 44px;
+  }
+  
+  /* Content sections */
+  .content-section {
+    margin-bottom: 28px;
+  }
+  
+  .content-section h2 {
+    font-size: 12px;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+  }
+  
+  /* Paragraph text */
+  .content-text {
+    font-size: 13px;
+    line-height: 1.55;
+  }
+  
+  /* Entries */
+  .content-entry {
+    margin-bottom: 12px;
+  }
+  
+  .content-entry strong {
+    font-size: 13px;
+  }
+  
+  .content-entry p {
+    font-size: 12.5px;
+    margin-top: 3px;
+    line-height: 1.45;
+  }
+  
+/* =====================================================
+   COMPACT TEMPLATE — REFERENCE ACCURATE
+   ===================================================== */
+
+   .compact-template {
+    font-size: 12.5px;
+    line-height: 1.4;
+    padding: 36px 42px;
+  }
+  
+  /* ---------- Header ---------- */
+  .compact-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+  }
+  
+  .compact-header-left h1 {
+    font-size: 32px;
+    letter-spacing: 0.5px;
+  }
+  
+  .compact-subtitle {
+    font-size: 13px;
+    margin-top: 2px;
+  }
+  
+  .compact-header-right {
+    text-align: right;
+    font-size: 11.5px;
+  }
+  
+  .compact-header-right p {
+    margin-bottom: 2px;
+  }
+  
+  /* ---------- Sections ---------- */
+  .compact-section {
+    margin-top: 18px;
+  }
+  
+  .compact-section h2 {
+    font-size: 11.5px;
+    letter-spacing: 1px;
+  }
+  
+  /* Divider line under every section */
+  .compact-divider {
+    height: 1px;
+    background: #000;
+    margin: 4px 0 8px;
+  }
+  
+  /* ---------- Entries ---------- */
+  .compact-entry {
+    margin-bottom: 10px;
+  }
+  
+  .compact-date {
+    font-size: 11px;
+    margin-bottom: 4px;
+  }
+  
+  /* Bullet descriptions */
+  .compact-bullets {
+    padding-left: 18px;
+    margin-top: 6px;
+  }
+  
+  .compact-bullets li {
+    margin-bottom: 4px;
+  }
+  
+  /* ---------- Skills ---------- */
+  .compact-skills {
+    font-size: 12px;
+  }
+  
+
+/* ================= BUILDER LAYOUT (INDEPENDENT SCROLLING) ================= */
+/*
+  Purpose:
+  - Editor (left) scrolls independently
+  - Preview (right) scrolls independently
+  - Page itself does NOT scroll
+*/
+
+.builder-body {
+  display: flex;
+  height: calc(100vh - 116px); /* global header (60px) + builder header (56px) */
+  overflow: hidden;
+}
+
+/* LEFT: Editor panel */
+.editor-panel {
+  width: 420px;
+  padding: 20px;
+  overflow-y: auto;
+  border-right: 1px solid rgba(255,255,255,0.08);
+}
+
+/* RIGHT: Live preview panel */
+.preview-panel {
+  flex: 1;
+  padding: 24px;
+  overflow-y: auto;
+  display: flex;
+  justify-content: center;
+}
+
+/* ================= RESUME PAPER BASE (DO NOT CHANGE) ================= */
+
+.resume-paper {
+  background: white;
+  color: #111;
+  width: 820px;              /* A4-like width */
+  min-height: 1000px;
+  margin: 24px auto;
+  padding: 48px 56px;
+  box-shadow: 0 16px 40px rgba(0,0,0,0.25);
+  box-sizing: border-box;
+}
+
+/* =====================================================
+   COMPACT TEMPLATE — EXACT REFERENCE MATCH
+   ===================================================== */
+
+   .compact-exact {
+    font-family: "Times New Roman", serif;
+    font-size: 12px;
+    line-height: 1.4;
+  }
+  
+  /* ===== HEADER ===== */
+  .compact-top {
+    display: flex;
+    justify-content: space-between;
+    background: #245f6a;
+    color: #ffffff;
+    padding: 16px 20px;
+    margin-bottom: 14px;
+  }
+  
+  .compact-name h1 {
+    font-size: 28px;
+    margin-bottom: 2px;
+  }
+  
+  .compact-name p {
+    font-size: 13px;
+  }
+  
+  .compact-contact {
+    text-align: right;
+    font-size: 11.5px;
+    line-height: 1.3;
+  }
+  
+  /* ===== SECTIONS ===== */
+  .compact-block {
+    margin-top: 14px;
+  }
+  
+  .block-title {
+    background: #245f6a;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: bold;
+    padding: 2px 6px;
+    margin-bottom: 6px;
+  }
+  
+  /* ===== ENTRIES ===== */
+  .compact-entry {
+    margin-bottom: 8px;
+  }
+  
+  .entry-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+  }
+  
+  .entry-head span {
+    white-space: nowrap;
+  }
+  
+  .compact-entry ul {
+    padding-left: 16px;
+    margin-top: 4px;
+  }
+  
+  .compact-entry li {
+    margin-bottom: 3px;
+  }
+  
+  /* ===== SKILLS ===== */
+  .skills-row {
+    font-size: 12px;
+    font-weight: bold;
+  }
+  /* Compact template entry alignment */
+.compact-template .entry-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.compact-template .entry-date {
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+/* =====================================================
+   COMPACT TEMPLATE — SECTION HEADER CONSISTENCY
+   ===================================================== */
+
+/* All section headers in Compact */
+.compact-template .compact-section h2 {
+  background: #245f6a;        /* SAME teal as other sections */
+  color: #ffffff;
+  font-size: 11.5px;
+  letter-spacing: 1px;
+  padding: 3px 8px;
+  margin-bottom: 8px;
+}
+
+/* Remove default underline effect for Projects */
+.compact-template .compact-divider {
+  display: none;
+}
+
+/* =====================================================
+   COMPACT TEMPLATE — FINAL, CONSISTENT
+   ===================================================== */
+
+   .compact-template {
+    font-family: "Times New Roman", serif;
+    font-size: 12px;
+    line-height: 1.4;
+  }
+  
+  /* ---------- Header ---------- */
+  .compact-header {
+    display: flex;
+    justify-content: space-between;
+    background: #245f6a;
+    color: #fff;
+    padding: 16px 20px;
+    margin-bottom: 12px;
+  }
+  
+  .compact-header h1 {
+    font-size: 28px;
+  }
+  
+  .compact-header p {
+    font-size: 13px;
+  }
+  
+  .compact-contact {
+    text-align: right;
+    font-size: 15px;
+  }
+  
+  /* ---------- Section bar (USED FOR ALL SECTIONS) ---------- */
+  .compact-bar {
+    background: #245f6a;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    padding: 4px 10px;
+    margin: 12px 0 6px 0;
+  }
+  
+  /* ---------- Entries ---------- */
+  .compact-entry {
+    margin-bottom: 8px;
+  }
+  
+  .compact-template .entry-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  
+  .compact-template .entry-date {
+    font-size: 11px;
+    white-space: nowrap;
+  }
+  
+  .compact-template .entry-description {
+    margin-top: 4px;
+  }
+  
+  /* ---------- Text ---------- */
+  .compact-text {
+    margin-bottom: 6px;
+  }
+
+ /* =====================================================
+   GLOBAL HEADER — RESUMEFORGE (PINK GLASS VERSION)
+   ===================================================== */
+
+.glass-header-btn {
+  /* Neon pink glass background */
+  background: rgba(236, 72, 153, 0.18); /* pink-500 */
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  /* Pink neon border */
+  border: 1px solid rgba(236, 72, 153, 0.55);
+  border-radius: 14px;
+
+  padding: 10px 18px;
+  font-size: 18px;
+  font-weight: 700;
+
+  /* Soft pink-white text */
+  color: #fdf2f8;
+
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+/* Hover glow */
+.glass-header-btn:hover {
+  box-shadow:
+    0 0 20px rgba(236, 72, 153, 0.45),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+  transform: translateY(-1px);
+}
+
+/* Active (pressed) state */
+.glass-header-btn:active {
+  transform: translateY(0);
+  box-shadow:
+    0 0 12px rgba(236, 72, 153, 0.35);
+}
+
+/* =====================================================
+   BUILDER HEADER — MY RESUME / EDITOR (PINK‑VIOLET GLASS)
+   ===================================================== */
+
+   .glass-editor-pill {
+    background: rgba(192, 132, 252, 0.18); /* pink‑violet glass */
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  
+    border: 1px solid rgba(192, 132, 252, 0.45);
+    border-radius: 16px;
+  
+    padding: 10px 18px;
+    display: flex;
+    flex-direction: column;
+  
+    transition: all 0.25s ease;
+  }
+  
+  .glass-editor-pill:hover {
+    box-shadow:
+      0 0 18px rgba(192, 132, 252, 0.35),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.15);
+    transform: translateY(-1px);
+  }
+  
+  .glass-editor-pill .pill-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #f5f3ff;
+    line-height: 1.2;
+  }
+  
+  .glass-editor-pill .pill-subtitle {
+    font-size: 12px;
+    color: #e9d5ff;
+    opacity: 0.9;
+  }
